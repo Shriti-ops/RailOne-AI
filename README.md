@@ -115,7 +115,7 @@ RailOne-AI/
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
+git clone <https://github.com/Shriti-ops/RailOne-AI/tree/main>
 ```
 
 ### 2. Navigate to the Project Directory
