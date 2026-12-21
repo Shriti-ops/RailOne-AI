@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RailOne | Smart Train Delay Prediction</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">🚄</div>
+            <h1>Rail<span>One</span></h1>
+            <p class="brand-subtitle">SMART RAILWAY INTELLIGENCE</p>
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">⌂ Dashboard</a>
+            <a href="#prediction" class="nav-link">⌖ Track Train</a>
+            <a href="#analytics" class="nav-link">▥ Station Analytics</a>
+            <a href="#about" class="nav-link">ⓘ About</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-train">🚆</div>
+            <h3>Smarter Railways.</h3>
+            <h3>Smoother Journeys.</h3>
+            <p>Powered by Machine Learning</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="text" placeholder="Search train (e.g. 12303, Rajdhani Express)">
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="connection-indicator">
+                    <span class="status-dot" id="connectionStatus"></span>
+                    <span id="backendCardStatus">Checking connection...</span>
+                </div>
+
+                <div class="date-label" id="todayDate"></div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+
+            <!-- HERO BANNER -->
+            <div class="hero-banner">
+
+                <div class="hero-content">
+                    <p class="eyebrow">AI-POWERED RAILWAY INTELLIGENCE</p>
+
+                    <h1>Welcome to <span>RailOne</span></h1>
+
+                    <p class="hero-subtitle">
+                        AI-Powered Train Delay Prediction &amp; Analysis
+                    </p>
+
+                    <a href="#prediction" class="hero-button">
+                        Explore Prediction →
+                    </a>
+                </div>
+
+                <div class="hero-train">🚄</div>
+
+            </div>
+
+
+            <!-- OVERVIEW CARDS -->
+            <section class="stats-grid">
+
+                <div class="stat-card delay-overview">
+                    <div class="card-heading">
+                        <span>✦</span> Predicted Delay
+                    </div>
+
+                    <h2 class="overview-number">
+                        <span id="overviewDelay">--</span>
+                        <small>min</small>
+                    </h2>
+
+                    <div class="risk-label" id="overviewRisk">
+                        Awaiting prediction
+                    </div>
+
+                    <small>Latest ML prediction</small>
+                </div>
+
+
+                <div class="stat-card route-overview">
+                    <div class="card-heading">
+                        <span>⌖</span> Journey Overview
+                    </div>
+
+                    <div class="route-container">
+
+                        <div class="route-point">
+                            <span>📍</span>
+                            <h3>Origin</h3>
+                            <small>Starting station</small>
+                        </div>
+
+                        <div class="route-line"></div>
+
+                        <div class="route-point">
+                            <span>🚆</span>
+                            <h3>Journey</h3>
+                            <small>Route overview</small>
+                        </div>
+
+                        <div class="route-line"></div>
+
+                        <div class="route-point">
+                            <span>⚑</span>
+                            <h3>Destination</h3>
+                            <small>Final station</small>
+                        </div>
+
+                    </div>
+
+                    <small>Route information requires railway route data.</small>
+                </div>
+
+
+                <div class="stat-card model-overview">
+
+                    <div class="card-heading">
+                        <span class="status-dot"></span>
+                        Model Status
+                    </div>
+
+                    <h2 id="modelStatus">Ready</h2>
+
+                    <p>Random Forest Regression</p>
+
+                    <span class="model-tag">ML MODEL</span>
+
+                </div>
+
+            </section>
+
+
+            <!-- LOWER DASHBOARD -->
+            <section class="dashboard-grid">
+
+                <!-- DELAY INSIGHTS -->
+                <div class="content-card insight-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">INTELLIGENT ANALYSIS</p>
+                            <h2>Why is it Delayed?</h2>
+                        </div>
+
+                        <span class="ai-badge">AI INSIGHT</span>
+                    </div>
+
+                    <p>
+                        RailOne analyzes historical railway data and
+                        previous station delays to estimate possible
+                        delay patterns.
+                    </p>
+
+                    <div class="insight-list">
+                        <div>🚆 Previous station delay</div>
+                        <div>◷ Scheduled arrival and departure</div>
+                        <div>⚡ Machine learning delay estimate</div>
+                    </div>
+
+                    <div class="insight-footer">
+                        ✨ Historical patterns can help estimate
+                        similar delays in future journeys.
+                    </div>
+
+                    <small class="disclaimer">
+                        These are model insights, not verified live delay reasons.
+                    </small>
+
+                </div>
+
+
+                <!-- STATION ANALYTICS -->
+               
+<div class="content-card analytics-card" id="analytics">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">HISTORICAL ANALYSIS</p>
+            <h2>Station Delay Trends</h2>
+        </div>
+
+        <span class="ai-badge">ANALYTICS</span>
+    </div>
+
+    <div id="stationAnalyticsSummary">
+        Loading station statistics...
+    </div>
+
+    <div class="chart-placeholder">
+
+        <div id="stationChartBars" class="chart-bars">
+            <!-- Real station data will appear here -->
+        </div>
+
+        <p id="stationAnalyticsMessage">
+            Fetching historical station data...
+        </p>
+
+    </div>
+
+</div>
+
+
+                <!-- NEXT STATION -->
+                
+<!-- NEXT STATION -->
+<div class="content-card next-station-card" id="nextStationSection">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">JOURNEY TRACKING</p>
+            <h2>➜ Next Station</h2>
+        </div>
+        <span class="ai-badge">ROUTE INSIGHT</span>
+    </div>
+
+    <div class="form-group">
+        <label for="routeTrain">Train Number</label>
+        <input type="number" id="routeTrain" value="12303">
+    </div>
+
+    <div class="form-group">
+        <label for="routeDate">Journey Date</label>
+        <input type="date" id="routeDate" value="2024-09-02">
+    </div>
+
+    <div class="form-group">
+        <label for="currentStation">Current Station Code</label>
+        <input type="text" id="currentStation" value="HWH"
+               placeholder="Example: HWH">
+    </div>
+
+    <button type="button" id="findNextStationButton"
+            class="predict-button">
+        Find Next Station →
+    </button>
+
+    <div id="nextStationError" class="error-message hidden"></div>
+
+    <div id="nextStationResult" class="station-result hidden">
+
+        <p class="eyebrow">UPCOMING STATION</p>
+
+        <h2 id="nextStationName">BWN</h2>
+
+        <p>Scheduled Arrival:
+            <strong id="nextStationTime">09:05 AM</strong>
+        </p>
+
+        <div class="insight-list">
+            <div>
+                Historical Average Delay:
+                <strong id="nextStationAverage">13.85 min</strong>
+            </div>
+
+            <div>
+                Recorded Arrival Delay:
+                <strong id="nextStationRecorded">15 min</strong>
+            </div>
+
+            <div>
+                Historical Records:
+                <strong id="nextStationRecords">2682</strong>
+            </div>
+        </div>
+
+        <small class="disclaimer">
+            Historical information, not live train status.
+        </small>
+
+    </div>
+
+</div>
+
+
+
+            <!-- BOTTOM BANNER -->
+            <div class="bottom-banner">
+                <span>✦</span>
+
+                <p>
+                    Smarter predictions. Better journey planning.
+                    Powered by historical railway data.
+                </p>
+
+                <a href="#prediction">View Prediction →</a>
+            </div>
+
+        </section>
+
+
+        <!-- EXISTING PREDICTION SECTION -->
+        <!-- FORM FIELDS AND IDs PRESERVED -->
+
+        <section class="content-card prediction-section" id="prediction">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">MACHINE LEARNING</p>
+
+                    <h2>Predict Train Delay</h2>
+
+                    <p class="subtitle">
+                        Enter train and station details to estimate the delay.
+                    </p>
+                </div>
+
+                <span class="model-tag">Random Forest</span>
+            </div>
+
+
+            <form id="predictionForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="train">Train Number</label>
+                        <input id="train" type="number" value="12303" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="station_code">Station Code</label>
+                        <input id="station_code" type="text" value="HWH" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weekday">Weekday</label>
+                        <select id="weekday" required>
+                            <option value="0">Monday</option>
+                            <option value="1" selected>Tuesday</option>
+                            <option value="2">Wednesday</option>
+                            <option value="3">Thursday</option>
+                            <option value="4">Friday</option>
+                            <option value="5">Saturday</option>
+                            <option value="6">Sunday</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="is_weekend">Weekend?</label>
+                        <select id="is_weekend">
+                            <option value="0" selected>No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="scheduled_arrival_hour">
+                            Scheduled Arrival Hour (0–23)
+                        </label>
+                        <input id="scheduled_arrival_hour"
+                               type="number" min="0" max="23"
+                               value="8" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="scheduled_departure_hour">
+                            Scheduled Departure Hour (0–23)
+                        </label>
+                        <input id="scheduled_departure_hour"
+                               type="number" min="0" max="23"
+                               value="8" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="scheduled_arrival_minutes">
+                            Scheduled Arrival Minutes (0–1439)
+                        </label>
+                        <input id="scheduled_arrival_minutes"
+                               type="number" min="0" max="1439"
+                               value="480" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="scheduled_departure_minutes">
+                            Scheduled Departure Minutes (0–1439)
+                        </label>
+                        <input id="scheduled_departure_minutes"
+                               type="number" min="0" max="1439"
+                               value="485" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="station_sequence">Station Sequence</label>
+                        <input id="station_sequence" type="number"
+                               min="1" value="10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="previous_station_delay">
+                            Previous Station Delay (minutes)
+                        </label>
+                        <input id="previous_station_delay" type="number"
+                               step="any" value="15" required>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="reset" class="reset-button">
+                        Reset
+                    </button>
+
+                    <button type="submit" id="predictButton"
+                            class="predict-button">
+                        Predict Train Delay →
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <!-- ORIGINAL ERROR MESSAGE -->
+            <div id="errorMessage" class="error-message hidden"></div>
+
+
+            <!-- ORIGINAL RESULT CARD -->
+            <div id="resultCard" class="result-card hidden">
+
+                <p class="eyebrow">PREDICTION RESULT</p>
+
+                <h2 id="resultStatus">Delayed</h2>
+
+                <div class="result-number">
+                    <span id="resultMinutes">0</span>
+                    <small>minutes</small>
+                </div>
+
+                <p id="resultDescription"></p>
+
+                <p class="result-note">
+                    This is an ML estimate based on the supplied input,
+                    not a live railway status.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="content-card about-card" id="about">
+
+            <p class="eyebrow">ABOUT THE PROJECT</p>
+
+            <h2>About RailOne</h2>
+
+            <p>
+                RailOne is a machine-learning-based railway delay
+                prediction application. It uses historical train
+                and station information to estimate possible train delays.
+            </p>
+
+            <div class="tech-list">
+                <span>Python</span>
+                <span>Pandas</span>
+                <span>Scikit-learn</span>
+                <span>Random Forest</span>
+                <span>Flask</span>
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+            </div>
+
+        </section>
+
+
+        <footer>
+            RailOne © 2026 · Smart Train Delay Prediction System
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
