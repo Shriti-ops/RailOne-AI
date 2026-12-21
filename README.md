@@ -1,6 +1,8 @@
- 🚆 RAILONE-AI – Train Delay Prediction Application
+# RailOne-AI
+Machine Learning-based Train Delay Prediction Application
+# 🚆 RAILONE-AI – Train Delay Prediction Application
 
- 📌 Project Overview
+## 📌 Project Overview
 
 RAILONE-AI is a Machine Learning-based train delay prediction application developed as an individual project.
 
@@ -8,7 +10,7 @@ The application aims to predict train delays in minutes using historical railway
 
 The project combines Machine Learning, backend API development, and a frontend interface to provide train delay prediction and station-wise analytics.
 
- 🎯 Project Objectives
+## 🎯 Project Objectives
 
 - Predict train delays using historical railway data.
 - Analyze previous station delay patterns.
@@ -16,7 +18,7 @@ The project combines Machine Learning, backend API development, and a frontend i
 - Organize train route and station-related information.
 - Expose prediction and analytics functionality through backend APIs.
 
- 🛠️ Technologies Used
+## 🛠️ Technologies Used
 
 | Technology | Purpose |
 |---|---|
@@ -30,11 +32,11 @@ The project combines Machine Learning, backend API development, and a frontend i
 | HTML, CSS, JavaScript | Frontend development |
 | Postman | API testing |
 
-🧠 Machine Learning Approach
+## 🧠 Machine Learning Approach
 
 RAILONE uses a Random Forest Regression model to estimate train delays.
 
-Model Development Workflow
+### Model Development Workflow
 
 1. Historical railway dataset collection.
 2. Data cleaning and preprocessing.
@@ -45,23 +47,23 @@ Model Development Workflow
 7. Evaluating model performance using regression metrics.
 8. Saving the trained model for backend integration.
 
-Prediction Concept
+### Prediction Concept
 
 The application focuses on predicting the current station delay based on the previous station delay and other relevant train-related features.
 
 For example, if a train experiences a delay of 13 minutes at its previous station, the model uses the available input features to estimate the likely delay at the current station.
 
-Note: Predictions are estimates based on historical patterns and do not guarantee actual train arrival timings.
+**Note:** Predictions are estimates based on historical patterns and do not guarantee actual train arrival timings.
 
- ⚙️ Backend Architecture
+## ⚙️ Backend Architecture
 
 The backend follows a modular structure that separates API routes from service logic.
 
-- Routes:Handle incoming API requests.
-- Services:Handle prediction, route processing, and station analytics.
-- Run:Provides the backend application entry point.
+- **Routes:** Handle incoming API requests.
+- **Services:** Handle prediction, route processing, and station analytics.
+- **Run:** Provides the backend application entry point.
 
-Backend Modules
+### Backend Modules
 
 | Module | Responsibility |
 |---|---|
@@ -73,8 +75,9 @@ Backend Modules
 | `route_service.py` | Route-related processing |
 | `station_analytics_service.py` | Station analytics processing |
 
- 📂 Project Structure
+## 📂 Project Structure
 
+```text
 RailOne-AI/
 │
 ├── backend/
@@ -105,54 +108,54 @@ RailOne-AI/
 ├── .gitignore
 │
 └── README.md
+```
 
+## 🚀 Installation and Setup
 
- 🚀 Installation and Setup
+### 1. Clone the Repository
 
-1. Clone the Repository
+```bash
+git clone <https://github.com/Shriti-ops/RailOne-AI/tree/main>
+```
 
-bash
-git clone <your-repository-url>
+### 2. Navigate to the Project Directory
 
-
-2. Navigate to the Project Directory
-
-bash
+```bash
 cd RailOne-AI
+```
 
+### 3. Create a Virtual Environment
 
- 3. Create a Virtual Environment
-
-bash
+```bash
 python -m venv venv
+```
 
+### 4. Activate the Virtual Environment
 
-4. Activate the Virtual Environment
+**Windows:**
 
-Windows:
-
-bash
+```bash
 venv\Scripts\activate
+```
 
+### 5. Install Dependencies
 
- 5. Install Dependencies
-
-bash
+```bash
 pip install -r requirements.txt
+```
 
-
- 6. Run the Backend
+### 6. Run the Backend
 
 Navigate to the backend directory and run the application using the appropriate entry point:
 
-bash
+```bash
 cd backend/app
 python run.py
+```
 
+*Ensure that the model files and required dependencies are available before starting the application.*
 
-Ensure that the model files and required dependencies are available before starting the application.*
-
- 🧪 API Testing
+## 🧪 API Testing
 
 Postman is used to test the backend API endpoints.
 
@@ -163,18 +166,20 @@ The API modules cover:
 - Station analytics.
 - Route-related information.
 
- 🔮 Future Enhancements
+## 🔮 Future Enhancements
 
 - Integration with real-time railway data APIs.
 - Incorporation of weather and train congestion information.
 - Improvement of prediction accuracy using larger historical datasets.
 - Enhanced station-wise analytics.
 - Further improvements to the user interface.
- 👩‍💻 Author
 
-Shriti Sharma
+## 👩‍💻 Author
+
+**Shriti Sharma**
 
 B.Tech – Computer Science and Engineering (AI & ML)
 
 College of Engineering & Management, Kolaghat
-Project: RAILONE-AI – Train Delay Prediction Application
+
+**Project:** RAILONE-AI – Train Delay Prediction Application
